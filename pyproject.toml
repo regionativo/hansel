@@ -1,0 +1,38 @@
+[project]
+name = "hansel"
+version = "0.1.0"
+description = "Traceable, replayable data analysis workbench"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+keywords = ["data", "etl", "replicability", "powerpoint", "excel", "duckdb", "marimo"]
+dependencies = [
+    "duckdb>=2.0.0",
+    "fastexcel>=0.21.0",
+    "marimo>=0.25.2",
+    "openpyxl>=3.1.5",
+    "polars>=2.1.0",
+    "pyarrow>=26.0.1",
+    "python-pptx>=1.0.2",
+    "pyyaml>=6.0.3",
+    "ruamel-yaml>=0.19.1",
+    "xlsxwriter>=3.3.1",
+]
+
+[project.scripts]
+hansel = "hansel.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.12.15,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[tool.uv.build-backend]
+module-name = "hansel"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

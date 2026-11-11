@@ -1,0 +1,13 @@
+# Python / tooling
+.venv/
+__pycache__/
+__marimo__/
+.pytest_cache/
+dist/
+*.tmp
+.DS_Store
+
+# Your analyses hold real (often confidential) data and decks: never committed here.
+# Version them in a separate PRIVATE repo if you want history (see README).
+analyses/*
+!analyses/README.md

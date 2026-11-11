@@ -1,0 +1,23 @@
+acv_top10_deals_2026:
+  description: Sum of ACV for the 10 largest Won/Commit deals closing in 2026
+  sql: |
+    select sum(acv) from (
+      select acv from deals where year(close_date) = 2026 order by acv desc limit 10)
+  format: "${:,.1f}M"
+  scale: 1000000
+
+acv_2026_by_region:
+  description: 2026 Won/Commit ACV by region, fixed region order
+  sql: |
+    select region_name as Region, sum(acv) as acv from deals
+    where year(close_date) = 2026 group by region_name
+    order by case region_name when 'North America' then 1 when 'Europe & ME' then 2
+                              when 'Asia Pacific' then 3 else 4 end
+  columns:
+    acv: {format: "${:,.1f}M", scale: 1000000}
+
+acv_2026_by_quarter:
+  description: 2026 Won/Commit ACV by quarter, $M
+  sql: |
+    select 'Q' || quarter(close_date) as quarter, round(sum(acv)/1e6, 2) as "ACV ($M)"
+    from deals where year(close_date) = 2026 group by 1 order by 1

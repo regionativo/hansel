@@ -1,0 +1,15 @@
+# Named metrics — each defined ONCE, reused by any deck/workbook binding.
+# SQL runs in DuckDB; every outputs/data/<name>.parquet is available as table <name>.
+# One cell -> scalar (text/number bindings). Several rows/cols -> table (table/chart bindings).
+#
+# example_total:
+#   description: Total value across all rows
+#   sql: select sum(value) from result
+#   format: "${:,.1f}M"     # python format string
+#   scale: 1000000          # divide before formatting
+#
+# example_table:
+#   description: Values by id
+#   sql: select id, value from result order by id
+#   columns:                # per-column formats for table bindings
+#     value: {format: "{:,.0f}"}

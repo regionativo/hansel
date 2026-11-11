@@ -1,0 +1,26 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --locked
+      - run: uv run pytest -q
+      - name: CLI smoke test (example end to end)
+        shell: bash
+        env:
+          HANSEL_HOME: ${{ runner.temp }}/hansel-ws
+        run: |
+          uv run hansel example qbr
+          uv run hansel run qbr
+          uv run hansel metrics qbr
