@@ -28,7 +28,7 @@ inputs/ + mappings/ + overrides/ ──► pipeline.py ──► outputs/data/*.
 Requires [uv](https://docs.astral.sh/uv/getting-started/installation/) (it installs Python 3.12+ for you if needed). Works on macOS, Linux and Windows.
 
 ```bash
-git clone https://github.com/<you>/hansel.git
+git clone https://github.com/regionativo/hansel.git
 cd hansel
 uv tool install --editable . --with-executables-from marimo   # puts `hansel` and `marimo` on your PATH
 hansel --help
